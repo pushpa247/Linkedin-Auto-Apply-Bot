@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkedIn Auto-Apply Bot - Settings & Dashboard</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>LinkedIn Auto-Apply Bot</h1>
+      <nav>
+        <button class="nav-btn active" data-tab="filters">Filters</button>
+        <button class="nav-btn" data-tab="dashboard">Dashboard</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Filters Tab -->
+      <div id="filtersTab" class="tab-content active">
+        <h2>Configure Job Filters</h2>
+        <form id="filtersForm">
+          <div class="form-group">
+            <label for="keywords">Keywords (comma-separated)</label>
+            <input type="text" id="keywords" placeholder="e.g. Software Engineer, Developer, JavaScript">
+            <small>Leave empty to search all jobs</small>
+          </div>
+
+          <div class="form-group">
+            <label for="location">Location</label>
+            <input type="text" id="location" placeholder="e.g. San Francisco, CA or Remote">
+            <small>Leave empty to search all locations</small>
+          </div>
+
+          <div class="form-group">
+            <label for="jobType">Job Type</label>
+            <select id="jobType">
+              <option value="">Any</option>
+              <option value="F">Full-time</option>
+              <option value="P">Part-time</option>
+              <option value="C">Contract</option>
+              <option value="T">Temporary</option>
+              <option value="I">Internship</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="experienceLevel">Experience Level</label>
+            <select id="experienceLevel">
+              <option value="">Any</option>
+              <option value="1">Internship</option>
+              <option value="2">Entry level</option>
+              <option value="3">Associate</option>
+              <option value="4">Mid-Senior level</option>
+              <option value="5">Director</option>
+              <option value="6">Executive</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="maxApplications">Max Applications per Session</label>
+            <input type="number" id="maxApplications" min="1" value="10" placeholder="10">
+            <small>Limit the number of applications per session</small>
+          </div>
+
+          <div class="form-group">
+            <label for="delayBetweenApplications">Delay Between Applications (seconds)</label>
+            <input type="number" id="delayBetweenApplications" min="1" value="5" placeholder="5">
+            <small>Wait time between each application to avoid being flagged</small>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Filters</button>
+            <button type="button" class="btn btn-secondary" id="resetFilters">Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Dashboard Tab -->
+      <div id="dashboardTab" class="tab-content">
+        <h2>Application Dashboard</h2>
+        
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Applied</div>
+            <div class="stat-value" id="totalStat">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Applied Today</div>
+            <div class="stat-value" id="todayStat">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">This Week</div>
+            <div class="stat-value" id="weekStat">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Success Rate</div>
+            <div class="stat-value" id="successStat">0%</div>
+          </div>
+        </div>
+
+        <div class="dashboard-actions">
+          <button class="btn btn-outline" id="exportBtn">Export Data</button>
+          <button class="btn btn-secondary" id="clearBtn">Clear All Data</button>
+        </div>
+
+        <div class="jobs-list">
+          <h3>Applied Jobs</h3>
+          <div id="jobsList" class="jobs-container">
+            <p class="empty-state">No applications yet. Start auto-applying to see your jobs here!</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
+

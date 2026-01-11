@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedIn Auto-Apply Bot",
+  "version": "1.0.0",
+  "description": "Automated job application bot for LinkedIn with customizable filters and tracking",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": [
+    "http://localhost:5000/*",
+    "https://www.linkedin.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "LinkedIn Auto-Apply Bot"
+  },
+  "options_page": "options.html"
+}
